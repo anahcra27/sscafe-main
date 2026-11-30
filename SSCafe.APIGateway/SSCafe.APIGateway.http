@@ -1,6 +1,0 @@
-@SSCafe.APIGateway_HostAddress = http://localhost:5083
-
-GET {{SSCafe.APIGateway_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
