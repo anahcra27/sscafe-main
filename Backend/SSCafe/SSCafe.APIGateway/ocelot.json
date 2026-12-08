@@ -1,12 +1,13 @@
 {
   "Routes": [
     {
-      "UpstreamPathTemplate": "/gateway/{everything}",
+      "UpstreamPathTemplate": "/gateway/user/{everything}",
       "UpstreamHttpMethod": [
         "GET",
         "POST",
         "PUT",
-        "DELETE"
+        "DELETE",
+        "PATCH"
       ],
       "DownstreamPathTemplate": "/api/{everything}",
       "DownstreamScheme": "http",
@@ -16,17 +17,46 @@
           "Port": 5001
         }
       ],
-      "SwaggerKey": "sscafeapi"
+      "SwaggerKey": "user"
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/menu/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "PATCH"
+      ],
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5296
+        }
+      ],
+      "SwaggerKey": "menu"
     }
   ],
   "SwaggerEndPoints": [
     {
-      "Key": "sscafeapi",
+      "Key": "user",
       "Config": [
         {
           "Name": "SSCafe User Management API",
           "Version": "v1",
           "Url": "http://localhost:5001/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "menu",
+      "Config": [
+        {
+          "Name": "SSCafe Menu Management API",
+          "Version": "v1",
+          "Url": "http://localhost:5296/swagger/v1/swagger.json"
         }
       ]
     }
@@ -35,3 +65,4 @@
     "BaseUrl": "http://localhost:5000"
   }
 }
+ 

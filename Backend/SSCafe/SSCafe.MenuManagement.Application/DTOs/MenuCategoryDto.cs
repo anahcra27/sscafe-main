@@ -1,0 +1,15 @@
+﻿
+namespace SSCafe.MenuManagement.Application.DTOs;
+
+public class MenuCategoryDTO
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    public int DisplayOrder { get; set; }
+}
