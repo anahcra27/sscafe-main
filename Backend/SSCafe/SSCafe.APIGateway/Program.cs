@@ -1,43 +1,25 @@
 
 using Ocelot.DependencyInjection;
 using Ocelot.Middleware;
-using System.Net;
+using MMLib.SwaggerForOcelot.DependencyInjection;
+using MMLib.SwaggerForOcelot.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers
-builder.Services.AddControllers();
-
-// Load Ocelot configuration
+// 1. Load Ocelot configuration
 builder.Configuration.AddJsonFile(
     "ocelot.json",
     optional: false,
     reloadOnChange: true
 );
 
-// Swagger
-builder.Services.AddEndpointsApiExplorer();
+// 2. Register Swagger aggregation
 builder.Services.AddSwaggerForOcelot(builder.Configuration);
 
-// Configure HTTP client for downstream HTTPS APIs
-builder.Services.ConfigureHttpClientDefaults(http =>
-{
-    http.ConfigurePrimaryHttpMessageHandler(() =>
-        new HttpClientHandler
-        {
-            ServerCertificateCustomValidationCallback =
-                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
-        });
+// 3. Register Ocelot
+builder.Services.AddOcelot(builder.Configuration);
 
-    http.ConfigureHttpClient(client =>
-    {
-        client.DefaultRequestVersion = HttpVersion.Version11;
-        client.DefaultVersionPolicy =
-            HttpVersionPolicy.RequestVersionExact;
-    });
-});
-
-// CORS configuration
+// 4. CORS for React frontend
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactClient", policy =>
@@ -49,40 +31,22 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Register Ocelot ONLY ONCE
-builder.Services.AddOcelot(builder.Configuration);
-
-// Build application
 var app = builder.Build();
 
-// CORS must be before Ocelot
+// 5. CORS
 app.UseCors("ReactClient");
 
-app.UseHttpsRedirection();
+// 6. Root URL redirect
+app.MapGet("/", () =>
+    Results.Redirect("/swagger/index.html"));
 
-app.UseAuthorization();
-
-app.MapControllers();
-
-// Redirect root to Swagger
-app.Use(async (context, next) =>
-{
-    if (context.Request.Path == "/")
-    {
-        context.Response.Redirect("/swagger/index.html");
-        return;
-    }
-
-    await next();
-});
-
-// Swagger UI
+// 7. Combined Swagger UI
 app.UseSwaggerForOcelotUI(options =>
 {
     options.PathToSwaggerGenerator = "/swagger/docs";
 });
 
-// Ocelot must be the last middleware
+// 8. Ocelot middleware
 await app.UseOcelot();
 
 app.Run();

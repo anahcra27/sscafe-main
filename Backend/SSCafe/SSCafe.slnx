@@ -1,5 +1,11 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Dockerfile" />
+  </Folder>
   <Project Path="SSCafe.APIGateway/SSCafe.APIGateway.csproj" />
+  <Project Path="SSCafe.MenuManagement.Application/SSCafe.MenuManagement.Application.csproj" Id="b4571a64-0c9e-4d55-957a-b1fed7ca90e2" />
+  <Project Path="SSCafe.MenuManagement.Domain/SSCafe.MenuManagement.Domain.csproj" Id="ecebc8cd-ee93-44a6-a65a-08c664f00ffb" />
+  <Project Path="SSCafe.MenuManagement.Infrastructure/SSCafe.MenuManagement.Infrastructure.csproj" Id="dd380175-887f-477c-9cbe-d5a2fc5309ec" />
   <Project Path="SSCafe.MenuManagement/SSCafe.MenuManagement.csproj" />
   <Project Path="SSCafe.UserManagement.Application/SSCafe.UserManagement.Application.csproj" />
   <Project Path="SSCafe.UserManagement.Domain/SSCafe.UserManagement.Domain.csproj" />
