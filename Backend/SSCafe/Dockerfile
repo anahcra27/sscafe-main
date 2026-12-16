@@ -4,20 +4,17 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src
 
-# Copy project file
-COPY ["SSCafe.APIGateway/SSCafe.APIGateway.csproj", "SSCafe.APIGateway/"]
-
-# Restore dependencies
-RUN dotnet restore "SSCafe.APIGateway/SSCafe.APIGateway.csproj"
-
-# Copy source code
+# Copy the complete repository
 COPY . .
 
-# Publish application
-WORKDIR /src/SSCafe.APIGateway
-RUN dotnet publish "SSCafe.APIGateway.csproj" \
+# Restore API Gateway and its project dependencies
+RUN dotnet restore "Backend/SSCafe/SSCafe.APIGateway/SSCafe.APIGateway.csproj"
+
+# Publish API Gateway
+RUN dotnet publish "Backend/SSCafe/SSCafe.APIGateway/SSCafe.APIGateway.csproj" \
     -c Release \
     -o /app/publish \
+    --no-restore \
     /p:UseAppHost=false
 
 # Runtime stage
